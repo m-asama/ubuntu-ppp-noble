@@ -1,16 +1,17 @@
-# translation of ppp_2.4.4rel-9_templates.po to Belarusian
+# translation of be.po_[k9cdzb].po to Belarusian (Official spelling)
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 #
 # Pavel Piatruk <berserker@neolocation.com>, 2007.
+# Pavel Piatruk <piatruk.p@gmail.com>, 2008.
 msgid ""
 msgstr ""
-"Project-Id-Version: ppp_2.4.4rel-9_templates\n"
+"Project-Id-Version: be.po_[k9cdzb]\n"
 "Report-Msgid-Bugs-To: md@linux.it\n"
 "POT-Creation-Date: 2007-10-24 07:31+0200\n"
-"PO-Revision-Date: 2007-10-14 15:23+0300\n"
-"Last-Translator: Pavel Piatruk <berserker@neolocation.com>\n"
-"Language-Team: Belarusian <i18n@mova.org>\n"
+"PO-Revision-Date: 2008-11-20 23:20+0200\n"
+"Last-Translator: Pavel Piatruk <piatruk.p@gmail.com>\n"
+"Language-Team: Belarusian (Official spelling) <i18n@mova.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -26,10 +27,8 @@ msgstr "Наладзіць і запусціць злучэнне PPPoE"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:3001
-#, fuzzy
-#| msgid "No concentrator was found"
 msgid "No PPPoE concentrator"
-msgstr "Не знойдзена канцэтратара"
+msgstr "Без канцэтратара  PPPoE"
 
 #. Type: error
 #. Description
@@ -51,22 +50,18 @@ msgstr ""
 #. Description
 #: ../ppp-udeb.templates:3001 ../ppp-udeb.templates:7001
 #: ../ppp-udeb.templates:9001 ../ppp-udeb.templates:10001
-#, fuzzy
-#| msgid ""
-#| "The configuration of PPPoE is aborted. It can be attempted again by "
-#| "selecting the relevant menu entry."
 msgid ""
 "The configuration of PPPoE has been aborted. It can be attempted again by "
 "selecting the relevant menu entry."
 msgstr ""
-"Наладжванне PPPoE перарвана. Яно можа быць паспрабавана зноў выбарам "
+"Наладжванне PPPoE перарвана. Спроба можа быць здзейснена зноў выбарам "
 "адпаведнага пункта меню."
 
 #. Type: string
 #. Description
 #: ../ppp-udeb.templates:5001
 msgid "ISP account username:"
-msgstr ""
+msgstr "Логін інтэрнэт-рахунка:"
 
 #. Type: string
 #. Description
@@ -79,10 +74,6 @@ msgstr "Калі ласка, увядзіце імя карыстальніка 
 #. Type: password
 #. Description
 #: ../ppp-udeb.templates:5001 ../ppp-udeb.templates:6001
-#, fuzzy
-#| msgid ""
-#| "This information should have been provided to you by your Internet "
-#| "Service Provider."
 msgid ""
 "This information should have been provided by your Internet Service Provider."
 msgstr ""
@@ -91,10 +82,8 @@ msgstr ""
 #. Type: password
 #. Description
 #: ../ppp-udeb.templates:6001
-#, fuzzy
-#| msgid "PPP password:"
 msgid "ISP account password:"
-msgstr "Пароль PPP:"
+msgstr "Пароль інтэрнэт-рахунка:"
 
 #. Type: password
 #. Description
@@ -105,10 +94,8 @@ msgstr "Калі ласка, увядзіце пароль для злучэнн
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:7001
-#, fuzzy
-#| msgid "No Ethernet interface found"
 msgid "No Ethernet interface"
-msgstr "Не знойдзена інтэрфейса Ethernet"
+msgstr "Няма інтэрфейса Ethernet"
 
 #. Type: error
 #. Description
@@ -134,24 +121,18 @@ msgstr "Спраўджванне не атрымалася"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:9001
-#, fuzzy
-#| msgid ""
-#| "A PPPoE connection was attempted, but the provided login information was "
-#| "incorrect. Because of this the authentication failed."
 msgid ""
 "A PPPoE connection was attempted, but the provided login information was "
 "probably incorrect."
 msgstr ""
-"Злучэнне PPPoE было паспрабавана, але прадастаўленыя звесткі ўваходы "
-"некарэктныя. З гэтага спраўджванне не атрымалася."
+"Спроба злучэння PPPoE была здзейснена, але прадастаўленыя звесткі ўвахода "
+"некарэктныя."
 
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:9001
-#, fuzzy
-#| msgid "Please make sure you type the correct username and password."
 msgid "Please check the username and password you provided."
-msgstr "Калі ласка, упэўніцеся, што ўвялі сапраўдныя логін ды пароль."
+msgstr "Калі ласка, праверце ўведзеныя логін ды пароль."
 
 #. Type: error
 #. Description
@@ -163,22 +144,10 @@ msgstr "Неапрацавальная памылка"
 #. Description
 #: ../ppp-udeb.templates:10001
 msgid "An unidentified error happened while attempting to create a connection."
-msgstr ""
+msgstr "Невызначаная памылка адбылася падчас спробы злучэння."
 
 #. Type: text
 #. Description
 #: ../ppp-udeb.templates:11001
 msgid "Please wait..."
 msgstr "Калі ласка, чакайце..."
-
-#~ msgid "PPP login:"
-#~ msgstr "Логін PPP:"
-
-#~ msgid ""
-#~ "It seems that the attempt to create a connection resulted in an unhandled "
-#~ "error. Probably there is some exceptional situation which prevents "
-#~ "establishing the connection."
-#~ msgstr ""
-#~ "Падобна да таго, што спроба стварыць злучэнне скончылася неапрацавальныя "
-#~ "памылкай. Магчыма, склалася выключная сітуацыя, якая перашкаджае "
-#~ "ўсталяванню злучэння."

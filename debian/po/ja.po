@@ -1,23 +1,23 @@
-#
+# 
 #    Translators, if you are not familiar with the PO format, gettext
 #    documentation is worth reading, especially sections dedicated to
 #    this format, e.g. by running:
 #         info -n '(gettext)PO Files'
 #         info -n '(gettext)Header Entry'
-#
+# 
 #    Some information specific to po-debconf are available at
 #            /usr/share/doc/po-debconf/README-trans
 #         or http://www.debian.org/intl/l10n/po-debconf/README-trans
-#
+# 
 #    Developers do not need to manually edit POT or PO files.
-#
-#
+# 
+# 
 msgid ""
 msgstr ""
-"Project-Id-Version: ppp 2.4.4rel-5\n"
+"Project-Id-Version: ppp 2.4.4rel-10\n"
 "Report-Msgid-Bugs-To: md@linux.it\n"
 "POT-Creation-Date: 2007-10-24 07:31+0200\n"
-"PO-Revision-Date: 2007-01-23 00:52+0900\n"
+"PO-Revision-Date: 2008-07-05 09:52+0900\n"
 "Last-Translator: Hideki Yamane (Debian-JP) <henrich@debian.or.jp>\n"
 "Language-Team: Japanese <debian-japanese@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
@@ -34,8 +34,6 @@ msgstr "PPPoE 接続の設定と開始"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:3001
-#, fuzzy
-#| msgid "No concentrator was found"
 msgid "No PPPoE concentrator"
 msgstr "コンセントレータが見つかりません"
 
@@ -59,10 +57,6 @@ msgstr ""
 #. Description
 #: ../ppp-udeb.templates:3001 ../ppp-udeb.templates:7001
 #: ../ppp-udeb.templates:9001 ../ppp-udeb.templates:10001
-#, fuzzy
-#| msgid ""
-#| "The configuration of PPPoE is aborted. It can be attempted again by "
-#| "selecting the relevant menu entry."
 msgid ""
 "The configuration of PPPoE has been aborted. It can be attempted again by "
 "selecting the relevant menu entry."
@@ -74,7 +68,7 @@ msgstr ""
 #. Description
 #: ../ppp-udeb.templates:5001
 msgid "ISP account username:"
-msgstr ""
+msgstr "プロバイダのユーザ名:"
 
 #. Type: string
 #. Description
@@ -87,10 +81,6 @@ msgstr "PPP 接続のユーザ名を入力してください。"
 #. Type: password
 #. Description
 #: ../ppp-udeb.templates:5001 ../ppp-udeb.templates:6001
-#, fuzzy
-#| msgid ""
-#| "This information should have been provided to you by your Internet "
-#| "Service Provider."
 msgid ""
 "This information should have been provided by your Internet Service Provider."
 msgstr "この情報は、あなたが利用しているプロバイダから提供されているはずです。"
@@ -98,10 +88,8 @@ msgstr "この情報は、あなたが利用しているプロバイダから提
 #. Type: password
 #. Description
 #: ../ppp-udeb.templates:6001
-#, fuzzy
-#| msgid "PPP password:"
 msgid "ISP account password:"
-msgstr "PPP パスワード:"
+msgstr "プロバイダのパスワード:"
 
 #. Type: password
 #. Description
@@ -112,8 +100,6 @@ msgstr "PPP 接続のパスワードを入力してください。"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:7001
-#, fuzzy
-#| msgid "No Ethernet interface found"
 msgid "No Ethernet interface"
 msgstr "イーサネットインターフェイスが見つかりません"
 
@@ -142,24 +128,18 @@ msgstr "認証に失敗しました"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:9001
-#, fuzzy
-#| msgid ""
-#| "A PPPoE connection was attempted, but the provided login information was "
-#| "incorrect. Because of this the authentication failed."
 msgid ""
 "A PPPoE connection was attempted, but the provided login information was "
 "probably incorrect."
 msgstr ""
-"PPPoE 接続を行おうとしましたが、与えられたログイン情報が正しくありません。こ"
-"のため、認証に失敗しました。"
+"PPPoE 接続を行おうとしましたが、入力されたログイン情報におそらく間違いがあり"
+"ます。"
 
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:9001
-#, fuzzy
-#| msgid "Please make sure you type the correct username and password."
 msgid "Please check the username and password you provided."
-msgstr "きちんと正しいユーザ名とパスワードを入力してください。"
+msgstr "ユーザ名とパスワードを確認してください。"
 
 #. Type: error
 #. Description
@@ -171,34 +151,10 @@ msgstr "予期しないエラーが発生しました"
 #. Description
 #: ../ppp-udeb.templates:10001
 msgid "An unidentified error happened while attempting to create a connection."
-msgstr ""
+msgstr "接続を試みた際に不明なエラーが発生しました。"
 
 #. Type: text
 #. Description
 #: ../ppp-udeb.templates:11001
 msgid "Please wait..."
 msgstr "しばらくお待ちください..."
-
-#~ msgid "PPP login:"
-#~ msgstr "PPP ログイン:"
-
-#~ msgid ""
-#~ "It seems that the attempt to create a connection resulted in an unhandled "
-#~ "error. Probably there is some exceptional situation which prevents "
-#~ "establishing the connection."
-#~ msgstr ""
-#~ "接続を行おうとした際、予期しないエラーが発生しました。おそらく、接続を確立"
-#~ "できないような例外的な状況が起こったものと思われます。"
-
-#, fuzzy
-#~ msgid "Your PPPoE username"
-#~ msgstr "ユーザ名"
-
-#~ msgid "Interface name"
-#~ msgstr "インターフェイス名"
-
-#~ msgid ""
-#~ "Choose the name of the network interface connected to your PPPoE modem."
-#~ msgstr ""
-#~ "PPPoE モデムに接続されているネットワークインターフェイスカードの名前を選択"
-#~ "してください。"

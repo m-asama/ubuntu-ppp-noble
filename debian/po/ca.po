@@ -1,18 +1,18 @@
 #
-# Catalan translation for gpsd package.
-# Copyright (C) 2007 Marco d'Itri.
+# Catalan translation for ppp package.
+# Copyright (C) 2008 Marco d'Itri.
 # This file is distributed under the same license as the ppp package.
 #
-# Jordà Polo <jorda@ettin.org>, 2007.
+# Jordà Polo <jorda@ettin.org>, 2007, 2008.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: 2.4.4rel\n"
+"Project-Id-Version: 2.4.4rel-10\n"
 "Report-Msgid-Bugs-To: md@linux.it\n"
 "POT-Creation-Date: 2007-10-24 07:31+0200\n"
-"PO-Revision-Date: 2007-02-04 23:09+0100\n"
+"PO-Revision-Date: 2008-11-20 19:04+0100\n"
 "Last-Translator: Jordà Polo <jorda@ettin.org>\n"
-"Language-Team: Català <debian-l10n-catalan@lists.debian.org>\n"
+"Language-Team: Catalan <debian-l10n-catalan@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -27,10 +27,8 @@ msgstr "Configura i inicia una connexió PPPoE"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:3001
-#, fuzzy
-#| msgid "No concentrator was found"
 msgid "No PPPoE concentrator"
-msgstr "No s'ha trobat cap concentrador"
+msgstr "No s'ha trobat el concentrador PPPoE"
 
 #. Type: error
 #. Description
@@ -52,22 +50,18 @@ msgstr ""
 #. Description
 #: ../ppp-udeb.templates:3001 ../ppp-udeb.templates:7001
 #: ../ppp-udeb.templates:9001 ../ppp-udeb.templates:10001
-#, fuzzy
-#| msgid ""
-#| "The configuration of PPPoE is aborted. It can be attempted again by "
-#| "selecting the relevant menu entry."
 msgid ""
 "The configuration of PPPoE has been aborted. It can be attempted again by "
 "selecting the relevant menu entry."
 msgstr ""
-"S'ha avortat la configuració de PPPoE. Podeu tornar-ho a intentar "
-"seleccionat l'entrada del menú corresponent."
+"S'ha avortat la configuració del PPPoE. Podeu tornar-ho a intentar "
+"seleccionant l'entrada del menú corresponent."
 
 #. Type: string
 #. Description
 #: ../ppp-udeb.templates:5001
 msgid "ISP account username:"
-msgstr ""
+msgstr "Nom d'usuari del compte de l'ISP:"
 
 #. Type: string
 #. Description
@@ -80,23 +74,17 @@ msgstr "Si us plau, introduïu el nom d'usuari de la connexió PPP."
 #. Type: password
 #. Description
 #: ../ppp-udeb.templates:5001 ../ppp-udeb.templates:6001
-#, fuzzy
-#| msgid ""
-#| "This information should have been provided to you by your Internet "
-#| "Service Provider."
 msgid ""
 "This information should have been provided by your Internet Service Provider."
 msgstr ""
-"Aquesta informació us l'hauria de proporcionar el vostre proveïdor "
-"d'Internet."
+"Aquesta informació us l'hauria de proporcionar el vostre proveïdor de "
+"serveis d'Internet."
 
 #. Type: password
 #. Description
 #: ../ppp-udeb.templates:6001
-#, fuzzy
-#| msgid "PPP password:"
 msgid "ISP account password:"
-msgstr "Contrasenya PPP:"
+msgstr "Contrasenya del compte de l'ISP:"
 
 #. Type: password
 #. Description
@@ -107,10 +95,8 @@ msgstr "Si us plau, introduïu la contrasenya de la connexió PPP."
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:7001
-#, fuzzy
-#| msgid "No Ethernet interface found"
 msgid "No Ethernet interface"
-msgstr "No s'ha trobat cap interfície Ethernet."
+msgstr "No s'ha trobat la interfície Ethernet"
 
 #. Type: error
 #. Description
@@ -137,26 +123,18 @@ msgstr "L'autenticació ha fallat"
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:9001
-#, fuzzy
-#| msgid ""
-#| "A PPPoE connection was attempted, but the provided login information was "
-#| "incorrect. Because of this the authentication failed."
 msgid ""
 "A PPPoE connection was attempted, but the provided login information was "
 "probably incorrect."
 msgstr ""
-"S'ha intentat establir una connexió PPPoE, però el nom d'usuari indicat és "
-"incorrecte. A causa d'això, l'autenticació ha fallat."
+"S'ha intentat establir una connexió PPPoE, però el nom d'usuari indicat "
+"segurament és incorrecte."
 
 #. Type: error
 #. Description
 #: ../ppp-udeb.templates:9001
-#, fuzzy
-#| msgid "Please make sure you type the correct username and password."
 msgid "Please check the username and password you provided."
-msgstr ""
-"Si us plau, assegureu-vos d'introduir el nom d'usuari i contrasenya "
-"correctes."
+msgstr "Comproveu el nom d'usuari i la contrasenya que heu introduït."
 
 #. Type: error
 #. Description
@@ -169,6 +147,7 @@ msgstr "Error inesperat"
 #: ../ppp-udeb.templates:10001
 msgid "An unidentified error happened while attempting to create a connection."
 msgstr ""
+"S'ha trobat un error no identificat mentre s'intentava establir la connexió."
 
 #. Type: text
 #. Description
