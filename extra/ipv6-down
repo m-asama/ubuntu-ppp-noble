@@ -20,7 +20,7 @@ fi
 
 # This script can be used to override the .d files supplied by other packages.
 if [ -x /etc/ppp/ipv6-down.local ]; then
-  exec /etc/ppp/ipv6-down.local "$*"
+  exec /etc/ppp/ipv6-down.local "$@"
 fi
 
 run-parts /etc/ppp/ipv6-down.d \

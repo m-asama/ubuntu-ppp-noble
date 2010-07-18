@@ -1,3 +1,5 @@
+make sure that the linkpidfile is always created
+
 Subject: Bug#284382: ppp: linkpidfile is not created upon detachment
 From: <herbert@gondor.apana.org.au>
 
@@ -23,14 +25,9 @@ call has now been removed which is why I'm seeing this problem.
 [...]
 
 --
-Index: pppd/main.c
-===================================================================
-RCS file: /var/cvs/snwb/packages/ppp/pppd/main.c,v
-retrieving revision 1.11
-diff -u -r1.11 main.c
---- ppp/pppd/main.c	29 Nov 2004 22:49:23 -0000	1.11
-+++ ppp/pppd/main.c	5 Dec 2004 23:59:58 -0000
-@@ -819,8 +819,7 @@
+--- a/pppd/main.c
++++ b/pppd/main.c
+@@ -777,8 +777,7 @@ detach()
  	/* update pid files if they have been written already */
  	if (pidfilename[0])
  	    create_pidfile(pid);
@@ -39,5 +36,4 @@ diff -u -r1.11 main.c
 +	create_linkpidfile(pid);
  	exit(0);		/* parent dies */
      }
-     setsid();
-
+     dup2(fd_devnull, 0);

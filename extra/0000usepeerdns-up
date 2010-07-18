@@ -21,7 +21,7 @@ REALRESOLVCONF=$(readlink --canonicalize /etc/resolv.conf)
 } > "$REALRESOLVCONF.tmp"
 
 # backup the old configuration and install the new one
-cp -a "$REALRESOLVCONF" "$REALRESOLVCONF.pppd-backup"
+cp -a "$REALRESOLVCONF" "$REALRESOLVCONF.pppd-backup.$PPP_IFACE"
 mv -f "$REALRESOLVCONF.tmp" "$REALRESOLVCONF"
 
 # restart nscd because resolv.conf has changed

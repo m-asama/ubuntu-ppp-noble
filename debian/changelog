@@ -1,3 +1,33 @@
+ppp (2.4.5-1) unstable; urgency=low
+
+  * New upstream release. (Closes: #515590)
+    + Fix authentication on second time around with multilink and persist.
+      (Closes: #377670)
+    + Increase default IPCP Conf-Nak limit. (Closes: #445711, #445951)
+  * Added patch git-20100307 with the upstream changes since the release.
+  * Removed the following patches which have been merged upstream:
+    pppoe_cleanup, pppoe_fixinclude, fix_close_fd0, fix_mschapv2_ppp.
+  * Removed patch pppoatm_fix_mtu since the affected code has been removed.
+  * Added patch radius_enanchements.
+  * Added patch always_setsid: always create a new process group.
+  * Added patch ipv6-accept-remote from Fedora.
+  * Added patch dont-exit-pado-timeout to prevent pppd persist from
+    exiting in the event of a PPPoE PADO timeout. (Closes: #377987)
+  * Added patch update_if_pppol2tp: update include/linux/if_pppol2tp.h to
+    match current kernel definitions, from Ubuntu. (LP: #600947)
+  * Added a simple example configuration for mobile connectsions.
+  * proxyarp is now disabled by default in /etc/ppp/options. (Closes: #388712)
+  * Use $@ instead of $* in the link scripts. (Closes: #437339)
+  * Correctly restart pppoe-discovery in the udeb. (Patch by alexander
+    barakin.) (Closes: #582035)
+  * Backup resolv.conf with interface-specific file names to better support
+    multilink. (Patch by alex samad). (Closes: #584318)
+  * Allow the nostrip option to work. (Closes: #437789)
+  * Updated debconf translation: pt_BR, tr. (Closes: #577799, #509200)
+  * Packaging converted to quilt. (Closes: #482699)
+
+ -- Marco d'Itri <md@linux.it>  Mon, 19 Jul 2010 01:00:53 +0200
+
 ppp (2.4.4rel-10.1) unstable; urgency=low
 
   * Non-maintainer upload.
@@ -13,62 +43,62 @@ ppp (2.4.4rel-10.1) unstable; urgency=low
 
 ppp (2.4.4rel-10) unstable; urgency=low
 
-  * ppp-udeb: allow for preseeding of the netcfg/get_hostname template.
-    Closes: #455366.
-  * ppp-udeb: also ask for a domain name to be used in /etc/hosts.
-    Closes: #475032.
-  * ppp-udeb: switch from using 'ifconfig' to 'ip' because the former is no
-    longer included in busybox-udeb. Closes: #451446.
-  * Handle the setting of fallback DNS in ppp-udeb. Those are set by
-    preseeding netcfg/get_nameservers. Thanks to Jérémy Bobbio for the patch.
-    Closes: #473782.
-  * Add new translation for Belarussian. Closes: #447116.
-  * Fix LSB header in init.d script. Closes: #466273.
-  * Add myself as uploader with Marco's blessing.
+   * ppp-udeb: allow for preseeding of the netcfg/get_hostname template.
+     Closes: #455366.
+   * ppp-udeb: also ask for a domain name to be used in /etc/hosts.
+     Closes: #475032.
+   * ppp-udeb: switch from using 'ifconfig' to 'ip' because the former is no
+     longer included in busybox-udeb. Closes: #451446.
+   * Handle the setting of fallback DNS in ppp-udeb. Those are set by
+     preseeding netcfg/get_nameservers. Thanks to Jérémy Bobbio for the patch.
+     Closes: #473782.
+   * Add new translation for Belarussian. Closes: #447116.
+   * Fix LSB header in init.d script. Closes: #466273.
+   * Add myself as uploader with Marco's blessing.
 
-  [ Christian Perrier ]
-  * Debconf templates and debian/control reviewed by the debian-l10n-english
-    team as part of the Smith review project. Closes: #447329
+   [ Christian Perrier ]
+   * Debconf templates and debian/control reviewed by the debian-l10n-english
+     team as part of the Smith review project. Closes: #447329
 
-  [Debconf translation updates]
-  * Vietnamese. Closes: #447847, #426870
-  * German. Closes: #447902
-  * Galician. Closes: #447917
-  * Romanian. Closes: #447918
-  * Basque. Closes: #447994
-  * Finnish. Closes: #448301
-  * Spanish. Closes: #448542
-  * Dutch. Closes: #449022
-  * Czech. Closes: #449261
-  * Russian. Closes: #450517
-  * Portuguese. Closes: #450544
-  * French. Closes: #450702
-  * Norwegian Bokmål; Bokmål, Norwegian. Closes: #450724
+   [Debconf translation updates]
+   * Vietnamese. Closes: #447847, #426870
+   * German. Closes: #447902
+   * Galician. Closes: #447917
+   * Romanian. Closes: #447918
+   * Basque. Closes: #447994
+   * Finnish. Closes: #448301
+   * Spanish. Closes: #448542
+   * Dutch. Closes: #449022
+   * Czech. Closes: #449261
+   * Russian. Closes: #450517
+   * Portuguese. Closes: #450544
+   * French. Closes: #450702
+   * Norwegian Bokmål; Bokmål, Norwegian. Closes: #450724
 
  -- Frans Pop <fjp@debian.org>  Tue, 08 Apr 2008 16:53:04 +0200
 
 ppp (2.4.4rel-9) unstable; urgency=low
 
   * ppp-udeb: quote username and password in pap/chap secrets since they
-    might contain special characters (Closes: 418284)
+    might contain special characters. (Closes: #418284)
   * ppp-udeb: multiply by 100 the XB-Installer-Menu-Item due to renumbering in
     Debian Installer
 
- -- Eddy Petri?or <eddy.petrisor@gmail.com>  Tue, 10 Apr 2007 23:11:10 +0300
+ -- Eddy Petrișor <eddy.petrisor@gmail.com>  Tue, 10 Apr 2007 23:11:10 +0300
 
 ppp (2.4.4rel-8) unstable; urgency=high
 
   * urgency high since fixes an RC bug
   * make sure the /etc/resolv.conf file is world readable (Closes: #415077)
 
- -- Eddy Petri?or <eddy.petrisor@gmail.com>  Sat, 17 Mar 2007 22:31:45 +0200
+ -- Eddy Petrișor <eddy.petrisor@gmail.com>  Sat, 17 Mar 2007 22:31:45 +0200
 
 ppp (2.4.4rel-7) unstable; urgency=high
 
   * urgency set to high to catch the RC2 release
   * Updated translations: pt_BR  (Closes: #411544)
 
- -- Eddy Petri?or <eddy.petrisor@gmail.com>  Sun,  4 Mar 2007 17:59:00 +0200
+ -- Eddy Petrișor <eddy.petrisor@gmail.com>  Sun,  4 Mar 2007 17:59:00 +0200
 
 ppp (2.4.4rel-6) unstable; urgency=low
 
@@ -78,11 +108,11 @@ ppp (2.4.4rel-6) unstable; urgency=low
     - Basque, thanks to Piarres Beobide <pi@beobide.net>
     - Catalan, thanks to Jordà Polo <jorda@ettin.org> (closes: 410215)
 
- -- Eddy Petri?or <eddy.petrisor@gmail.com>  Mon, 12 Feb 2007 17:36:46 +0200
+ -- Eddy Petrișor <eddy.petrisor@gmail.com>  Mon, 12 Feb 2007 17:36:46 +0200
 
 ppp (2.4.4rel-5) unstable; urgency=low
 
-  [ Eddy Petri?or ]
+  [ Eddy Petrișor ]
   * added ${misc:Depends} to ppp-udeb
   * removed debconf as a dependency of ppp-udeb since such a package does not
     exist in d-i environment
@@ -118,7 +148,7 @@ ppp (2.4.4rel-5) unstable; urgency=low
   * ppp-udeb: ask for hostname and check validity (using netcfg template)
   * ppp-udeb: create /etc/hostname and basic /etc/hosts files
 
- -- Eddy Petri?or <eddy.petrisor@gmail.com>  Mon, 29 Jan 2007 16:58:03 +0200
+ -- Eddy Petrișor <eddy.petrisor@gmail.com>  Mon, 29 Jan 2007 16:58:03 +0200
 
 ppp (2.4.4rel-4.1) unstable; urgency=low
 
@@ -134,7 +164,7 @@ ppp (2.4.4rel-4.1) unstable; urgency=low
 
 ppp (2.4.4rel-4) unstable; urgency=low
 
-  [ Eddy Petri?or ]
+  [ Eddy Petrișor ]
   * Using provider as the pppoe profile name in ppp-udeb so that the
     connection starts after reboot and to integrate better with ppp helpers.
   * Implemented idempotency in ppp-udeb by following the pid file generated

@@ -36,12 +36,6 @@ for file in $LOG_FILES; do
   chmod 640 $file
 done
 
-# create /dev/ppp if we are not using udev
-if [ ! -c /dev/ppp -a -e /dev/MAKEDEV ]; then
-  cd /dev
-  ./MAKEDEV ppp
-fi
-
 }
 
 case "$1" in

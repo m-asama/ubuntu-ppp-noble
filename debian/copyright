@@ -8,7 +8,7 @@ Russell Coker <russell@coker.com.au>.
 It is currently maintained by Marco d'Itri <md@linux.it>.
 
 Original sources were obtained from:
-  rsync://ppp.samba.org/ftp/unpacked/ppp/
+  git://ozlabs.org/~paulus/ppp.git
 
 The options file was originally obtained from:
   ftp://sunsite.unc.edu/pub/Linux/system/Network/serial/pppopt.tgz

@@ -1,3 +1,14 @@
+fix handling of the mtu option in the pppoatm plugin
+
+While debugging the PPPoATM issues of a Debian user, I determined that
+when the error() function is called by a send_config function like
+send_config_pppoa of the pppoatm.c plugin then lcp_lowerup() exits
+earlier and does not raise the lower layer, and pppd just hangs without
+sending any LCP request.
+I do not understand who is wrong and should bail out, but I'm attaching
+the patch used by Red Hat to work around this bug (I see that the PPPoE
+plugin alrady uses warn() for this case).
+
 diff -ruNp ppp-2.4.3.orig/pppd/plugins/pppoatm/pppoatm.c ppp-2.4.3/pppd/plugins/pppoatm/pppoatm.c
 --- ppp-2.4.3.orig/pppd/plugins/pppoatm/pppoatm.c	2005-05-04 02:00:28.000000000 +0200
 +++ ppp-2.4.3/pppd/plugins/pppoatm/pppoatm.c	2005-05-04 01:59:11.000000000 +0200

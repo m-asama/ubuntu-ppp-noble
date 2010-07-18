@@ -1,3 +1,5 @@
+be sure to close /dev/ppp when reconnecting
+
 From: Simon Peter <dn.tlp@gmx.net>
 Subject: Bug#306261: pppd does not properly close /dev/ppp on persist
 
@@ -15,10 +17,9 @@ The problem also occurs with the upstream version, but does not occur
 when a pty/tty device is used for the ppp connection.
 
 
-diff -u -r ppp-2.4.3/pppd/sys-linux.c ppp-2.4.3/pppd/sys-linux.c
---- ppp-2.4.3/pppd/sys-linux.c	2005-04-29 20:08:37.000000000 +0200
-+++ ppp-2.4.3/pppd/sys-linux.c	2005-04-29 20:07:03.000000000 +0200
-@@ -455,6 +455,13 @@
+--- a/pppd/sys-linux.c
++++ b/pppd/sys-linux.c
+@@ -453,6 +453,13 @@ int generic_establish_ppp (int fd)
      if (new_style_driver) {
  	int flags;
  
