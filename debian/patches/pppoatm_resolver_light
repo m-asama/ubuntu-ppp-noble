@@ -16,10 +16,10 @@ diff -ruNp ppp-2.4.3.orig/pppd/plugins/pppoatm/Makefile.linux ppp-2.4.3/pppd/plu
 @@ -25,9 +25,13 @@ ifdef HAVE_LIBATM
  LIBS := -latm
  else
- CFLAGS += -I.
+ COPTS += -I.
 +PLUGIN_OBJS += text2atm.o
 +ifdef USE_FULL_ATM_RESOLVER
-+CFLAGS += -DUSE_FULL_ATM_RESOLVER
++COPTS += -DUSE_FULL_ATM_RESOLVER
  PLUGIN_OBJS += text2qos.o text2atm.o misc.o ans.o
  LIBS := -lresolv
  endif

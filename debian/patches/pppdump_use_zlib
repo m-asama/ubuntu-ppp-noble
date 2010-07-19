@@ -2,7 +2,7 @@ support building pppdump with the system zlib
 
 --- a/pppdump/Makefile.linux
 +++ b/pppdump/Makefile.linux
-@@ -2,16 +2,40 @@ DESTDIR = $(INSTROOT)@DESTDIR@
+@@ -2,9 +2,33 @@ DESTDIR = $(INSTROOT)@DESTDIR@
  BINDIR = $(DESTDIR)/sbin
  MANDIR = $(DESTDIR)/share/man/man8
  
@@ -10,14 +10,14 @@ support building pppdump with the system zlib
 +DO_BSD_COMPRESS=y
 +HAVE_ZLIB=n
 +
- COPTS=-O2 -g
- CFLAGS=$(COPTS) -I../include/net
+ CFLAGS=-O2 -g
+ COPTS= -I../include/net
 -OBJS = pppdump.o bsd-comp.o deflate.o zlib.o
 +OBJS = pppdump.o
 +LIBS =
 +
 +ifdef DO_DEFLATE
-+CFLAGS += -DDO_DEFLATE=1
++COPTS += -DDO_DEFLATE=1
 +OBJS += deflate.o
 +ifdef HAVE_ZLIB
 +LIBS += -lz
@@ -25,19 +25,20 @@ support building pppdump with the system zlib
 +OBJS += zlib.o
 +endif
 +else
-+CFLAGS += -DDO_DEFLATE=0
++COPTS += -DDO_DEFLATE=0
 +endif
 +
 +ifdef DO_BSD_COMPRESS
-+CFLAGS += -DDO_BSD_COMPRESS=1
++COPTS += -DDO_BSD_COMPRESS=1
 +OBJS += bsd-comp.o
 +else
-+CFLAGS += -DDO_BSD_COMPRESS=0
++COPTS += -DDO_BSD_COMPRESS=0
 +endif
  
  INSTALL= install
  
- all:	pppdump
+@@ -14,7 +38,7 @@ all:	pppdump
+ 	$(CC) $(COPTS) $(CFLAGS) -c $<
  
  pppdump: $(OBJS)
 -	$(CC) $(LDFLAGS) -o pppdump $(OBJS)

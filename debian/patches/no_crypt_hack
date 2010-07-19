@@ -17,15 +17,15 @@ for dialout.
  	}
 --- a/pppd/Makefile.linux
 +++ b/pppd/Makefile.linux
-@@ -117,10 +117,14 @@ CFLAGS   += -DHAS_SHADOW
+@@ -116,10 +116,14 @@ COMPILE_FLAGS += -DHAS_SHADOW
  #LIBS     += -lshadow $(LIBS)
  endif
  
 +ifdef NO_CRYPT_HACK
-+CFLAGS += -DNO_CRYPT_HACK
++COMPILE_FLAGS += -DNO_CRYPT_HACK
 +else
  ifneq ($(wildcard /usr/include/crypt.h),)
- CFLAGS  += -DHAVE_CRYPT_H=1
+ COMPILE_FLAGS += -DHAVE_CRYPT_H=1
  LIBS	+= -lcrypt
  endif
 +endif
@@ -34,7 +34,7 @@ for dialout.
  ifndef USE_CRYPT
 --- a/pppd/session.c
 +++ b/pppd/session.c
-@@ -346,8 +346,10 @@ session_start(flags, user, passwd, ttyNa
+@@ -348,8 +348,10 @@ session_start(flags, user, passwd, ttyNa
  	/*
  	 * If no passwd, don't let them login if we're authenticating.
  	 */

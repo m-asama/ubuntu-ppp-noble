@@ -35,6 +35,7 @@ setenv_call_file
 # debian-specific
 010_scripts_README.diff
 no_crypt_hack
+use_244_plugins
 resolv.conf_no_log
 zzz_config
 

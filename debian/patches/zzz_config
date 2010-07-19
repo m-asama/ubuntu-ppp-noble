@@ -5,7 +5,7 @@ Debian-specific changes.
 @@ -33,7 +33,7 @@ endif
  # CC = gcc
  #
- COPTS = -O2 -pipe -Wall -g
+ CFLAGS = -O2 -g
 -LIBS =
 +LIBS = -lutil
  
@@ -29,13 +29,13 @@ Debian-specific changes.
  
  # Enable EAP SRP-SHA1 authentication (requires libsrp)
  #USE_SRP=y
-@@ -173,11 +173,9 @@ LIBS	+= -ldl
+@@ -172,11 +172,9 @@ LIBS	+= -ldl
  endif
  
  ifdef FILTER
 -ifneq ($(wildcard /usr/include/pcap-bpf.h),)
  LIBS    += -lpcap
- CFLAGS  += -DPPP_FILTER
+ COMPILE_FLAGS += -DPPP_FILTER
  endif
 -endif
  
@@ -53,8 +53,8 @@ Debian-specific changes.
 -HAVE_ZLIB=n
 +HAVE_ZLIB=y
  
- COPTS=-O2 -g
- CFLAGS=$(COPTS) -I../include/net
+ CFLAGS=-O2 -g
+ COPTS= -I../include/net
 --- a/pppd/pathnames.h
 +++ b/pppd/pathnames.h
 @@ -28,7 +28,7 @@
