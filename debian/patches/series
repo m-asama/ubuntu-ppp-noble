@@ -2,6 +2,7 @@
 git-20100307
 
 # to be merged upstream
+pppoatm_no_modprobe
 use_system_logwtmp
 update_if_pppol2tp
 dont-exit-pado-timeout
@@ -35,7 +36,6 @@ setenv_call_file
 # debian-specific
 010_scripts_README.diff
 no_crypt_hack
-use_244_plugins
 resolv.conf_no_log
 zzz_config
 

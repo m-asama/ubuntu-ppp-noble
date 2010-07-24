@@ -1,3 +1,15 @@
+ppp (2.4.5-3) unstable; urgency=low
+
+  * Added a Breaks directive to force upgrading the older versions of
+    network-manager, network-manager-pptp and pppdcapiplugin.
+    (Closes: #590087)
+  * Removed patch use_244_plugins because it does not work (pppd also
+    checks the internal plugin version number).
+  * Added patch pppoatm_no_modprobe: nowadays the pppoatm driver can be
+    autoloaded on demand.
+
+ -- Marco d'Itri <md@linux.it>  Sun, 25 Jul 2010 01:50:16 +0200
+
 ppp (2.4.5-2) unstable; urgency=low
 
   * Refactored again the makefiles to allow overriding CFLAGS/LDFLAGS
