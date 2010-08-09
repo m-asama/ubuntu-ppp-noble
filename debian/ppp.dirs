@@ -1,5 +1,4 @@
 etc/bash_completion.d/
-etc/apm/event.d/
 etc/ppp/peers/
 etc/chatscripts/
 etc/ppp/ip-up.d/

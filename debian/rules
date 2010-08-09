@@ -38,6 +38,9 @@ udebdir: .stamp-udebdir
 		mkdir pppd-udeb/ && \
 		cp -ldpR pppd/* pppd-udeb/; \
 	fi
+	cd pppd-udeb/ && make clean
+	cd pppd-udeb/plugins/ && make clean
+	perl -i -pe 's/ -DIPX_CHANGE\b//' pppd-udeb/Makefile
 	touch $@
 
 build: .stamp-build
@@ -87,7 +90,6 @@ binary-arch: install
 	install -m755 extra/0000usepeerdns-up $D/etc/ppp/ip-up.d/0000usepeerdns
 	install -m755 extra/0000usepeerdns-down \
 		$D/etc/ppp/ip-down.d/0000usepeerdns
-	install -m755 extra/apm $D/etc/apm/event.d/ppp
 
 	install -m644 extra/pap-secrets extra/chap-secrets \
 		extra/provider.peer extra/provider.chatscript \
@@ -111,7 +113,8 @@ binary-arch: install
 	dh_installpam
 
 ifdef BUILD_UDEB
-	grep '^[a-zA-Z0-9]' extra/options > $D-udeb/etc/ppp/options
+	grep '^[a-zA-Z0-9]' extra/options | grep -v '^noipx' \
+		> $D-udeb/etc/ppp/options
 #	cp chat/chat $D-udeb/usr/sbin/
 	cp pppd-udeb/pppd $D-udeb/usr/sbin/
 	cp pppd-udeb/pppd pppd-udeb/plugins/rp-pppoe/pppoe-discovery \

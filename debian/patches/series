@@ -3,6 +3,7 @@ git-20100307
 
 # to be merged upstream
 pppoatm_no_modprobe
+adaptive_echos
 use_system_logwtmp
 update_if_pppol2tp
 dont-exit-pado-timeout

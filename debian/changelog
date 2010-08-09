@@ -1,3 +1,15 @@
+ppp (2.4.5-4) unstable; urgency=low
+
+  * Make sure to actually rebuild pppd for the udeb instead of using the
+    just-built normal binary. (Closes: #591703)
+  * Removed support for IPX from the udeb.
+  * Added patch adaptive_echos: support sending LCP echo requests only if
+    the link is idle. (Closes: #14331)
+  * Updated debconf translation: pt_BR. (Closes: #592155)
+  * Removed the suspend/resume script for the obsolete apmd.
+
+ -- Marco d'Itri <md@linux.it>  Mon, 09 Aug 2010 02:41:04 +0200
+
 ppp (2.4.5-3) unstable; urgency=low
 
   * Added a Breaks directive to force upgrading the older versions of
