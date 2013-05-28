@@ -5,7 +5,6 @@ git-20100307
 pppoatm_no_modprobe
 adaptive_echos
 use_system_logwtmp
-update_if_pppol2tp
 dont-exit-pado-timeout
 fix_warnings
 man_syntax_errors
@@ -40,3 +39,5 @@ no_crypt_hack
 resolv.conf_no_log
 zzz_config
 
+# pulled from upstream
+remove-old-version-of-Linux-if_pppol2tp-h.patch
