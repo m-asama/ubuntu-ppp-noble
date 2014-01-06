@@ -1,3 +1,47 @@
+ppp (2.4.5+git20130610-2) unstable; urgency=low
+
+  [ David Prévot ]
+  * Add missing prepending underscore in templates. Closes: #686255
+
+  [ Debconf translation updates ]
+  * Chinese — China, Zhi Li.
+  * Chinese — Taiwan, Ｖ字龍.
+  * French, David Prévot.
+  * Turkish, Deniz Bahadır GÜR.
+  * Vietnamese, Nguyễn Vũ Hưng.
+  * Slovak, Slavko (Closes: #686273)
+  * Danish, Joe Hansen (Closes: #686289)
+  * Russian, Yuri Kozlov (Closes: #686354)
+  * Basque, Dooteo (Closes: #686415)
+  * Swedish, Martin Bagge. (Closes: #686443)
+  * Romanian, Andrei Popescu. (Closes: #686556)
+  * Polish, Michał Kułach. (Closes: #686603)
+  * German, Chris Leick. (Closes: #686609)
+  * Dutch, Jeroen Schot. (Closes: #686660)
+  * Portuguese, Carlos Lisboa. (Closes: #686700)
+  * Brazilian Portuguese, J. S. Júnior. (Closes: #686713)
+  * Japanese, victory. (Closes: #686721)
+  * Spanish, Rafael Ernesto Rivas, Javier Fernandez-Sanguino Peña.
+    (Closes: #686722, #686769)
+  * Czech, Michal Šimůnek. (Closes: #687183)
+
+  [ Chris Boot ]
+  * Incorporate David Prévot's debconf translation updates patch from #686255.
+  * Fix lintian warnings:
+    - debian-rules-missing-recommended-target build-arch
+    - debian-rules-missing-recommended-target build-indep
+    - package-would-benefit-from-build-arch-targets
+  * Add radius-config.c-unkown-typo patch to fix spelling-error-in-binary
+    lintian warning.
+  * Add secure-card-interpreter-fix patch to fix
+    example-wrong-path-for-interpreter lintian warning.
+  * Remove always_setsid patch. (Closes: #598551)
+  * Add Vcs-Browser and Vcs-Git fields pointing to collab-maint/pkg-ppp.git.
+  * Enable hardening build flags. (Closes: #658181)
+  * Add dh_lintian to debian/rules so we can use overrides.
+
+ -- Chris Boot <debian@bootc.net>  Mon, 06 Jan 2014 22:05:51 +0000
+
 ppp (2.4.5+git20130610-1) unstable; urgency=low
 
   * New upstream git snapshot (8d69424). (Closes: #615666, #674207, #684164)
