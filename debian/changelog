@@ -1,3 +1,36 @@
+ppp (2.4.5+git20130610-4) unstable; urgency=medium
+
+  * Remove obsolete --update-rcd-params from dh_installinit. (Closes: #727162)
+  * Remove obsolete Build-Depends on quilt.
+  * Add systemd service file for ppp-dns: (Closes: #716864)
+    - Build-Depend on dh-systemd
+    - Use dh_installinit --name instead of --init-script
+    - Add dh_systemd_enable and dh_systemd_start to debian/rules
+    Thanks to Shawn Landden for providing a patch.
+  * Add LSB Description header to init script.
+  * Make init script source /lib/lsb/init-functions for systemd compatibility.
+  * Override a number of lintian tags:
+    - init.d-script-does-not-implement-optional-option etc/init.d/pppd-dns
+        status
+    - non-standard-dir-perm etc/chatscripts/ and etc/ppp/peers/
+    - package-contains-readme-for-other-platform-or-distro
+        usr/share/doc/ppp/README.win9x
+    - setuid-binary usr/sbin/pppd
+    - debian-watch-may-check-gpg-signature
+    See the lintian overrides files for reasoning.
+  * Add support for arbitrary interface naming: (Closes: #458646)
+    - Add debian/patches/ppp-2.4.2-ifname.diff based on openSUSE patch.
+  * Fix a potential buffer overflow in the radius plugin:
+    - Add debian/patches/ppp-2.4.4-strncatfix.patch from openSUSE.
+  * Update debian/copyright:
+    - Add myself to the list of maintainers
+    - Change reference to GPL symlink license to GPL-2
+  * Update Standards-Version to 3.9.5 (no changes required).
+  * Refresh debian/patches/cifdefroute.dif from OpenSUSE (Closes: #425163) and
+    add patch header.
+
+ -- Chris Boot <debian@bootc.net>  Mon, 27 Jan 2014 22:17:11 +0000
+
 ppp (2.4.5+git20130610-3) unstable; urgency=medium
 
   * Revisit debian/rules and Makefile patches due to build breakage exposed by
