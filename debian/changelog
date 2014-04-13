@@ -1,3 +1,13 @@
+ppp (2.4.6-1) unstable; urgency=medium
+
+  * New upstream release. (Closes: #718873)
+  * Enable GPG signature checking for uscan:
+    - Add pgpsigurlmangle option to debian/watch
+    - Add debian/upstream/signing-key.asc
+    - Remove linitian override for debian-watch-may-check-gpg-signature
+
+ -- Chris Boot <debian@bootc.net>  Sun, 13 Apr 2014 23:22:19 +0100
+
 ppp (2.4.5+git20130610-4) unstable; urgency=medium
 
   * Remove obsolete --update-rcd-params from dh_installinit. (Closes: #727162)
