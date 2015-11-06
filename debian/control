@@ -2,9 +2,9 @@ Source: ppp
 Section: admin
 Priority: optional
 Homepage: http://ppp.samba.org/
-Maintainer: Marco d'Itri <md@linux.it>
-Uploaders: Chris Boot <debian@bootc.net>
-Build-Depends: debhelper (>= 5), libpcap0.8-dev, libpam0g-dev, zlib1g-dev,
+Maintainer: Chris Boot <debian@bootc.net>
+Uploaders: Marco d'Itri <md@linux.it>
+Build-Depends: debhelper (>= 9~), libpcap0.8-dev, libpam0g-dev, zlib1g-dev,
  dh-systemd
 Standards-Version: 3.9.6
 Vcs-Browser: http://anonscm.debian.org/gitweb/?p=collab-maint/pkg-ppp.git
@@ -43,6 +43,7 @@ Section: devel
 Architecture: all
 Priority: extra
 Depends: ${shlibs:Depends}, ${misc:Depends}
+Suggests: debhelper
 Description: Point-to-Point Protocol (PPP) - development files
  The Point-to-Point Protocol provides a standard way to transmit
  datagrams over a serial link, as well as a standard way for the machines
