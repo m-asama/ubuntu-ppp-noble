@@ -1,3 +1,18 @@
+ppp (2.4.7-1+2~exp1) experimental; urgency=medium
+
+  * Enable "pie" hardening flag.
+  * Add a symbols file for ppp and validate it during builds.
+    - debian/patches/pppd-soname-hack.patch: add a SONAME to pppd so that
+      dpkg-gensymbols will inspect it.
+    - debian/rules: override dh_makeshlibs to inspect pppd and fail hard if
+      the symbols change compared to the symbols file.
+    - debian/ppp.symbols: symbols generated for this version of pppd (on
+      amd64).
+    - debian/README.source: document this unusual setup.
+  * Upload to experimental.
+
+ -- Chris Boot <debian@bootc.net>  Sat, 05 Dec 2015 13:35:51 +0000
+
 ppp (2.4.7-1+1) unstable; urgency=medium
 
   * Upload to unstable.
