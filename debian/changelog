@@ -1,3 +1,12 @@
+ppp (2.4.7-1+2~exp3) experimental; urgency=medium
+
+  * Remove obsolete conffile /etc/bash_completion.d/pon. (Closes: #807238)
+  * Remove redundant full stop in pppd-dns.service systemd unit file.
+    (Closes: #794348)
+  * Ignore $global$ symbol which appears only on hppa.
+
+ -- Chris Boot <bootc@debian.org>  Wed, 30 Dec 2015 18:16:20 +0000
+
 ppp (2.4.7-1+2~exp2) experimental; urgency=medium
 
   * Update symbols file to ignore "private" symbols (starting with an
