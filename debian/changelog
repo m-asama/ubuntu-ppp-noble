@@ -1,3 +1,10 @@
+ppp (2.4.7-1+2) unstable; urgency=medium
+
+  * Replace my email address for my debian.org address.
+  * Upload to unstable.
+
+ -- Chris Boot <bootc@debian.org>  Wed, 27 Jan 2016 08:48:40 +0000
+
 ppp (2.4.7-1+2~exp3) experimental; urgency=medium
 
   * Remove obsolete conffile /etc/bash_completion.d/pon. (Closes: #807238)
