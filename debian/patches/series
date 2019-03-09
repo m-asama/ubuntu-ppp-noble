@@ -56,3 +56,6 @@ rc_mksid-no-buffer-overflow
 pppd-soname-hack.patch
 eaptls-mppe.patch
 replace-vendored-hash-functions.patch
+
+# nmu
+glibc-2.28.patch
