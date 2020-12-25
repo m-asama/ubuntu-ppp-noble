@@ -31,7 +31,7 @@ ppp_concentrator_on() {
 	db_progress START 0 $TOTWAIT ppp/detect_progress
 	for P in "" "-U" ; do
 		rm -f /tmp/probe-finished /tmp/ppp-errors
-		( R=$(/usr/sbin/pppoe-discovery -A $P -I $1 2>/tmp/ppp-errors | \
+		( R=$(pppoe-discovery -A $P -I $1 2>/tmp/ppp-errors | \
 			grep AC | wc -l)
 		  echo $R > /tmp/probe-finished ) &
 		WAIT=0
@@ -216,7 +216,7 @@ iface provider inet ppp
 EOF
 
 # Set hostname and create a basic /etc/hosts file
-echo -e "127.0.0.1\tlocalhost" > /etc/hosts
+echo "127.0.0.1	localhost" > /etc/hosts
 
 if [ "$HOSTNAME" ]; then
 	echo "$HOSTNAME" >/etc/hostname
@@ -347,7 +347,5 @@ else
 		done
 	fi
 fi
-
-#DEBHELPER#
 
 exit 0

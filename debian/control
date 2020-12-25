@@ -1,18 +1,18 @@
 Source: ppp
 Section: admin
 Priority: optional
-Homepage: http://ppp.samba.org/
+Homepage: https://ppp.samba.org/
 Maintainer: Chris Boot <bootc@debian.org>
 Uploaders: Marco d'Itri <md@linux.it>
 Build-Depends:
- debhelper (>= 12~),
- debhelper-compat (= 12),
+ debhelper (>= 13~),
+ debhelper-compat (= 13),
  libpam0g-dev,
  libpcap0.8-dev,
  libssl-dev,
  libsystemd-dev,
  zlib1g-dev,
-Standards-Version: 4.5.0
+Standards-Version: 4.5.1
 Vcs-Browser: https://salsa.debian.org/debian/ppp
 Vcs-Git: https://salsa.debian.org/debian/ppp.git
 Rules-Requires-Root: binary-targets

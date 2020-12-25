@@ -12,4 +12,4 @@ ppp binary: package-contains-readme-for-other-platform-or-distro usr/share/doc/p
 ppp binary: setuid-binary usr/sbin/pppd 4754 root/dip
 
 # minconn.so has no dependencies outside pppd itself
-ppp binary: shared-lib-without-dependency-information usr/lib/pppd/2.4.8/minconn.so
+ppp binary: shared-library-lacks-prerequisites usr/lib/pppd/2.4.8/minconn.so

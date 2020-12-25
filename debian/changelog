@@ -1,3 +1,28 @@
+ppp (2.4.8-1+1) unstable; urgency=medium
+
+  [ Debian Janitor ]
+  * Use secure URI in Homepage field.
+  * Set upstream metadata fields: Bug-Database, Bug-Submit, Repository,
+    Repository-Browse.
+  * Update renamed lintian tag names in lintian overrides.
+
+  [ Chris Boot ]
+  * d/control:
+    - Switch to debhelper compat level 13.
+    - Update Standards-Version to 4.5.1 (no changes requird).
+  * Clean up or ignore a handful of lintian complaints:
+    - Ignore possible-bashism-in-maintainer-script in ppp-udeb ($HOSTNAME is
+      set in the script).
+    - Do not use full path to pppoe-discovery.
+    - Remove 'echo' bashism (backslash substitution).
+    - Remove superfluous #DEBHELPER# tag.
+    - Install lintian overrides for ppp-udeb.
+  * d/rules: move generated changelog-from-README under debian/.
+  * Add debian/.gitignore file covering most files generated during build.
+  * Upload to unstable.
+
+ -- Chris Boot <bootc@debian.org>  Fri, 25 Dec 2020 19:26:26 +0000
+
 ppp (2.4.8-1+1~exp1) experimental; urgency=medium
 
   * New upstream release.
