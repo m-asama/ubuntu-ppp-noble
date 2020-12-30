@@ -6,7 +6,7 @@ I: ppp: example-wrong-path-for-interpreter
   (#!/usr/local/bin/expect != /usr/bin/expect)
 
 Author: Chris Boot <bootc@debian.org>
-Forwarded: not-needed
+Forwarded: https://github.com/paulusmack/ppp/pull/195
 Last-Update: 2013-09-09
 
 --- ppp-2.4.5+git20130610.orig/scripts/secure-card

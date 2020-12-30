@@ -5,6 +5,8 @@ them. Properly use $LDFLAGS when linking and $CFLAGS when compiling.
 Do not strip the installed binaries: this should be done by the
 packaging system if required.
 
+Forwarded: https://github.com/paulusmack/ppp/pull/186 https://github.com/paulusmack/ppp/pull/197
+
 --- a/chat/Makefile.linux
 +++ b/chat/Makefile.linux
 @@ -25,7 +25,7 @@

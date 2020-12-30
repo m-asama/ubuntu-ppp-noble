@@ -1,5 +1,7 @@
 export $CALL_FILE to the link scripts
 
+Forwarded: https://github.com/paulusmack/ppp/pull/196
+
 --- a/pppd/options.c
 +++ b/pppd/options.c
 @@ -1472,6 +1472,7 @@ callfile(argv)

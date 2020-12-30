@@ -6,6 +6,11 @@
 # exit if the resolvconf package is installed
 [ -x /sbin/resolvconf ] && exit 0
 
+# exit if systemd-resolved is running
+[ -x /usr/bin/systemd-resolve ] && \
+  /usr/bin/systemd-resolve --status >/dev/null &&
+  exit 0
+
 # create the file if it does not exist
 if [ ! -e /etc/resolv.conf ]; then
   : > /etc/resolv.conf
@@ -30,4 +35,3 @@ if [ -e /var/run/nscd.pid ]; then
 fi
 
 exit 0
-

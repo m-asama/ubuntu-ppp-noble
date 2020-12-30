@@ -1,3 +1,15 @@
+ppp (2.4.8-1+2) unstable; urgency=medium
+
+  * Clean up correctly after pppd-dns init script and systemd unit removal.
+    (Closes: #978427)
+  * Don't touch resolv.conf when systemd-resolved is running.
+    (Closes: #968589)
+
+  [ Samuel Thibault ]
+  * Mark forwarded patches.
+
+ -- Chris Boot <bootc@debian.org>  Wed, 30 Dec 2020 13:49:46 +0000
+
 ppp (2.4.8-1+1) unstable; urgency=medium
 
   [ Debian Janitor ]

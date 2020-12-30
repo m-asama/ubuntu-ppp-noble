@@ -1,5 +1,7 @@
 add support for the Framed-MTU Radius attribute
 
+Forwarded: https://github.com/paulusmack/ppp/pull/192
+
 http://ppp.samba.org/cgi-bin/ppp-bugs/incoming?id=1532
 
 From: klepikov_a@up.ua

@@ -1,3 +1,19 @@
+commit ddd57c279f467e18c4fb3a661f21a069a5a37a1f
+Author: Marco d'Itri <md@linux.it>
+Date:   Sat Apr 4 19:10:47 2020 +0200
+
+    pppd: Add lcp-echo-adaptive option
+
+    This adds an option that has been added by Debian and other distros
+    for a while now.
+
+    When adaptive LCP echo is enabled, LCP echo requests are only sent if the
+    link is idle, avoiding the common situation where a congested PPP link
+    (e.g. during torrenting) is falsely detected as disconnected because the
+    LCP replies are not received in time.
+
+    Signed-off-by: Marco d'Itri <md@linux.it>
+
 --- a/pppd/lcp.c
 +++ b/pppd/lcp.c
 @@ -73,6 +73,7 @@ static void lcp_delayed_up __P((void *))

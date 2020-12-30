@@ -2,6 +2,8 @@ cosmetic cleanup of the pppoatm plugin
 
 Removed some debugging messages and generally cleaned up the source.
 
+Forwarded: https://github.com/paulusmack/ppp/pull/191 https://github.com/paulusmack/ppp/pull/190
+
 --- a/pppd/plugins/pppoatm/pppoatm.c
 +++ b/pppd/plugins/pppoatm/pppoatm.c
 @@ -70,18 +70,20 @@ static int setdevname_pppoatm(const char

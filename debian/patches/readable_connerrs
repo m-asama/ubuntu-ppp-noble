@@ -2,6 +2,8 @@ make _PATH_CONNERRS world readable
 
 There is nothing security-sensitive there.
 
+Forwarded: https://github.com/paulusmack/ppp/pull/194
+
 --- a/pppd/main.c
 +++ b/pppd/main.c
 @@ -1637,7 +1637,7 @@ device_script(program, in, out, dont_wai

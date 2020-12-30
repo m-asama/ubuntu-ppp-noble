@@ -1,6 +1,12 @@
-Description: Correct unkown => unknown typo
-Author: Chris Boot <bootc@debian.org>
-Last-Update: 2013-09-09
+commit 41a73232c16e9a063cfe3fad461c94af3f450f6c
+Author: Nigel Kukard <nkukard@lbsd.net>
+Date:   Sat Mar 21 06:46:14 2020 +0000
+
+    pppd: Fixed spelling 'unkown' => 'unknown' (#141)
+
+    Fixed spelling in pppd/plugins/radius/config.c from 'unkown' to 'unknown'.
+
+    Signed-off-by: Nigel Kukard <nkukard@lbsd.net>
 
 --- a/pppd/plugins/radius/config.c
 +++ b/pppd/plugins/radius/config.c

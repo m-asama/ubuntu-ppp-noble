@@ -1,5 +1,7 @@
 support building pppdump with the system zlib
 
+Forwarded: https://github.com/paulusmack/ppp/pull/189
+
 --- a/pppdump/Makefile.linux
 +++ b/pppdump/Makefile.linux
 @@ -2,16 +2,40 @@

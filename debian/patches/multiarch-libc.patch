@@ -1,6 +1,6 @@
 Description: Use a compile test to detect crypt.h
 Bug-Debian: https://bugs.debian.org/911359
-Forwarded: no
+Forwarded: https://github.com/paulusmack/ppp/pull/198
 Author: Helmut Grohne <helmut@subdivi.de>
 Reviewed-by: Chris Boot <bootc@debian.org>
 Last-Update: 2020-02-08

@@ -1,5 +1,7 @@
 be sure to close /dev/ppp when reconnecting
 
+Forwarded: https://github.com/paulusmack/ppp/pull/184
+
 From: Simon Peter <dn.tlp@gmx.net>
 Subject: Bug#306261: pppd does not properly close /dev/ppp on persist
 

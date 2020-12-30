@@ -2,7 +2,7 @@ Description: EAP-TLS authentication support for PPP
 Origin: https://www.nikhef.nl/~janjust/ppp/download.html
 Bug-Debian: https://bugs.debian.org/602503
 Bug-Ubuntu: https://launchpad.net/bugs/643417
-Forwarded: not-needed
+Forwarded: e87fe1bbd37a1486c5223f110e9ce3ef75971f93
 Author: Jan Just Keijser <janjust@nikhef.nl>
 Last-Update: 2018-11-04
 

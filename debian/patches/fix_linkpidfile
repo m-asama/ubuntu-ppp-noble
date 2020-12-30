@@ -1,5 +1,7 @@
 make sure that the linkpidfile is always created
 
+Forwarded: https://github.com/paulusmack/ppp/pull/185
+
 Subject: Bug#284382: ppp: linkpidfile is not created upon detachment
 From: <herbert@gondor.apana.org.au>
 
