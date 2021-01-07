@@ -4,8 +4,8 @@
 [ -x /sbin/resolvconf ] && exit 0
 
 # exit if systemd-resolved is running
-[ -x /usr/bin/systemd-resolve ] && \
-  /usr/bin/systemd-resolve --status >/dev/null &&
+[ -e /run/systemd/system ] && \
+  systemctl is-active --quiet systemd-resolved.service &&
   exit 0
 
 # follow any symlink to find the real file

@@ -1,10 +1,13 @@
 support building pppdump with the system zlib
 
 Forwarded: https://github.com/paulusmack/ppp/pull/189
+but nacked: "it caused compile failures (on Fedora at least), which
+reminded me that the zlib.c here is not the same as upstream; it has
+extra functions that I added a long time ago."
 
 --- a/pppdump/Makefile.linux
 +++ b/pppdump/Makefile.linux
-@@ -2,16 +2,40 @@
+@@ -6,15 +6,39 @@
  BINDIR = $(DESTDIR)/sbin
  MANDIR = $(DESTDIR)/share/man/man8
  
@@ -12,8 +15,7 @@ Forwarded: https://github.com/paulusmack/ppp/pull/189
 +DO_BSD_COMPRESS=y
 +HAVE_ZLIB=n
 +
- CFLAGS ?= -O
- CFLAGS += -I../include/net
+ CFLAGS = $(COPTS) -I../include/net
 -OBJS = pppdump.o bsd-comp.o deflate.o zlib.o
 +OBJS = pppdump.o
 +LIBS =
@@ -29,14 +31,14 @@ Forwarded: https://github.com/paulusmack/ppp/pull/189
 +else
 +CFLAGS += -DDO_DEFLATE=0
 +endif
-+
+ 
 +ifdef DO_BSD_COMPRESS
 +CFLAGS += -DDO_BSD_COMPRESS=1
 +OBJS += bsd-comp.o
 +else
 +CFLAGS += -DDO_BSD_COMPRESS=0
 +endif
- 
++ 
  INSTALL= install
  
  all:	pppdump

@@ -1,4 +1,4 @@
-pppd.so.2.4.8 ppp #MINVER#
+pppd.so.2.4.9 ppp #MINVER#
 * Build-Depends-Package: ppp-dev
 # Ignore all symbols that start with an underscore in the Base module
  (regex|optional)"^_.*@Base$" 2.4.7-1+2~
@@ -42,6 +42,7 @@ pppd.so.2.4.8 ppp #MINVER#
  bundle_id@Base 2.4.7-1+2~
  bundle_name@Base 2.4.7-1+2~
  bundle_terminating@Base 2.4.7-1+2~
+ ca_path@Base 2.4.9-1+1~
  cacert_file@Base 2.4.7-2+1~
  callback_script@Base 2.4.7-1+2~
  cbcp@Base 2.4.7-1+2~
@@ -62,6 +63,8 @@ pppd.so.2.4.8 ppp #MINVER#
  chap_auth_peer@Base 2.4.7-1+2~
  chap_auth_with_peer@Base 2.4.7-1+2~
  chap_check_hook@Base 2.4.7-1+2~
+ chap_client_timeout_time@Base 2.4.9-1+1~
+ chap_find_digest@Base 2.4.9-1+1~
  chap_max_transmits@Base 2.4.7-1+2~
  chap_md5_init@Base 2.4.7-1+2~
  chap_mdtype_all@Base 2.4.7-1+2~
@@ -69,7 +72,7 @@ pppd.so.2.4.8 ppp #MINVER#
  chap_protent@Base 2.4.7-1+2~
  chap_rechallenge_time@Base 2.4.7-1+2~
  chap_register_digest@Base 2.4.7-1+2~
- chap_timeout_time@Base 2.4.7-1+2~
+ chap_server_timeout_time@Base 2.4.9-1+1~
  chap_verify_hook@Base 2.4.7-1+2~
  chapms_init@Base 2.4.7-1+2~
  chapms_strip_domain@Base 2.4.7-1+2~
@@ -137,6 +140,7 @@ pppd.so.2.4.8 ppp #MINVER#
  eaptls_init_ssl@Base 2.4.7-2+1~
  eaptls_init_ssl_client@Base 2.4.7-2+1~
  eaptls_init_ssl_server@Base 2.4.7-2+1~
+ eaptls_is_init_finished@Base 2.4.9-1+1~
  eaptls_passwd_hook@Base 2.4.7-2+1~
  eaptls_receive@Base 2.4.7-2+1~
  eaptls_retransmit@Base 2.4.7-2+1~
@@ -155,7 +159,6 @@ pppd.so.2.4.8 ppp #MINVER#
  error@Base 2.4.7-1+2~
  error_count@Base 2.4.7-1+2~
  escape_flag@Base 2.4.7-1+2~
- ether_to_eui64@Base 2.4.7-1+2~
  eui64_ntoa@Base 2.4.7-1+2~
  exitnotify@Base 2.4.7-1+2~
  explicit_passwd@Base 2.4.7-1+2~
@@ -183,7 +186,7 @@ pppd.so.2.4.8 ppp #MINVER#
  generic_establish_ppp@Base 2.4.7-1+2~
  get_X509_from_file@Base 2.4.7-2+1~
  get_eaptls_secret@Base 2.4.7-2+1~
- get_first_ethernet@Base 2.4.7-1+2~
+ get_first_ether_hwaddr@Base 2.4.9-1+1~
  get_host_seed@Base 2.4.7-1+2~
  get_idle_time@Base 2.4.7-1+2~
  get_if_hwaddr@Base 2.4.7-1+2~
@@ -192,6 +195,7 @@ pppd.so.2.4.8 ppp #MINVER#
  get_pty@Base 2.4.7-1+2~
  get_secret@Base 2.4.7-1+2~
  get_srp_secret@Base 2.4.7-1+2~
+ get_time@Base 2.4.9-1+1~
  getword@Base 2.4.7-1+2~
  got_sighup@Base 2.4.7-1+2~
  got_sigterm@Base 2.4.7-1+2~
@@ -278,6 +282,7 @@ pppd.so.2.4.8 ppp #MINVER#
  log_default@Base 2.4.7-1+2~
  log_ssl_errors@Base 2.4.7-2+1~
  log_to_fd@Base 2.4.7-1+2~
+ logwtmp@Base 2.4.9-1+1~
  loop_chars@Base 2.4.7-1+2~
  loop_frame@Base 2.4.7-1+2~
  magic@Base 2.4.7-1+2~
@@ -286,6 +291,7 @@ pppd.so.2.4.8 ppp #MINVER#
  make_new_bundle@Base 2.4.7-1+2~
  master_detach@Base 2.4.7-1+2~
  max_data_rate@Base 2.4.7-1+2~
+ max_tls_version@Base 2.4.9-1+1~
  maxconnect@Base 2.4.7-1+2~
  maxfail@Base 2.4.7-1+2~
  maxoctets@Base 2.4.7-1+2~
@@ -436,6 +442,7 @@ pppd.so.2.4.8 ppp #MINVER#
  speeds@Base 2.4.7-1+2~
  ssl_cmp_certs@Base 2.4.7-2+1~
  ssl_msg_callback@Base 2.4.7-2+1~
+ ssl_new_session_cb@Base 2.4.9-1+1~
  ssl_verify_callback@Base 2.4.7-2+1~
  start_link@Base 2.4.7-1+2~
  start_networks@Base 2.4.7-1+2~

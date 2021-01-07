@@ -1,44 +1,17 @@
-# merged in upstream Git, but not yet released
-0001-radius-Prevent-buffer-overflow-in-rc_mksid.patch
-0002-pppd-Fix-bounds-check-in-EAP-code.patch
-0003-pppd-Ignore-received-EAP-messages-when-not-doing-EAP.patch
-
 # to be merged upstream
-adaptive_echos
-makefiles_cleanup
-close_dev_ppp
 chat_man
-fix_linkpidfile
 pppdump_use_zlib
 pppoatm_resolver_light
-pppoatm_cleanup
 pppoe_noads
-readable_connerrs
-radius-config.c-unkown-typo
-
-# github pull requests
 
 # not ready to be merged
 011_scripts_redialer.diff
-cifdefroute.dif
 ppp-2.3.11-oedod.dif
-radius_mtu
-
-# rejected by the upstream maintainer
-018_ip-up_option.diff
-ppp-2.4.2-stripMSdomain
-setenv_call_file
-
-ipv6-accept-remote
 
 # debian-specific
 010_scripts_README.diff
 no_crypt_hack
 resolv.conf_no_log
 zzz_config
-secure-card-interpreter-fix
 pppd-soname-hack.patch
-eaptls-mppe.patch
 replace-vendored-hash-functions.patch
-ppp-ipv6-radius-attributes.patch
-multiarch-libc.patch

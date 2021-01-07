@@ -1,5 +1,5 @@
 # false positive; radrealms.c verified to build with -D_FORTIFY_SOURCE=2
-ppp binary: hardening-no-fortify-functions usr/lib/pppd/2.4.8/radrealms.so
+ppp binary: hardening-no-fortify-functions usr/lib/pppd/2.4.9/radrealms.so
 
 # makes new files owned by group dip so that world read can be safely removed
 ppp binary: non-standard-dir-perm etc/chatscripts/ 2750 != 0755
@@ -12,4 +12,4 @@ ppp binary: package-contains-readme-for-other-platform-or-distro usr/share/doc/p
 ppp binary: setuid-binary usr/sbin/pppd 4754 root/dip
 
 # minconn.so has no dependencies outside pppd itself
-ppp binary: shared-library-lacks-prerequisites usr/lib/pppd/2.4.8/minconn.so
+ppp binary: shared-library-lacks-prerequisites usr/lib/pppd/2.4.9/minconn.so

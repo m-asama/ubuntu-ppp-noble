@@ -1,5 +1,16 @@
 Forwarded: https://github.com/paulusmack/ppp/issues/187
 
+Upstream said:
+
+"
+Hmmm, dial-on-demand was never tested with the sync option, and in fact I don't
+know what devices would use that option.
+
+To be accepted, the patch would need a sign-off and a description that
+explained the changes in the patch - in particular, what the large lump of code
+added to demand_rexmit() is doing.
+"
+
 --- a/pppd/demand.c
 +++ b/pppd/demand.c
 @@ -36,6 +36,8 @@
@@ -20,7 +31,7 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
  #ifdef PPP_FILTER
  #include <pcap-bpf.h>
  #endif
-@@ -220,6 +224,14 @@
+@@ -218,6 +222,14 @@
      int c, rv;
  
      rv = 0;
@@ -35,14 +46,12 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
      for (; n > 0; --n) {
  	c = *p++;
  	if (c == PPP_FLAG) {
-@@ -298,17 +310,102 @@
+@@ -294,16 +306,101 @@
   * loopback, now that the real serial link is up.
   */
  void
--demand_rexmit(proto)
-+demand_rexmit(proto, newip)
-     int proto;
-+    u_int32_t newip;
+-demand_rexmit(int proto)
++demand_rexmit(int proto, u_int32_t newip)
  {
      struct packet *pkt, *prev, *nextpkt;
 +    unsigned short checksum;
@@ -55,9 +64,11 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
      prev = NULL;
      pkt = pend_q;
      pend_q = NULL;
++
 +    tv.tv_sec = 1;
 +    tv.tv_usec = 0;
-+    select(0,NULL,NULL,NULL,&tv);	/* Sleep for 1 Seconds */
++    select(0,NULL,NULL,NULL,&tv);	/* Sleep for 1 Second */
++
      for (; pkt != NULL; pkt = nextpkt) {
  	nextpkt = pkt->next;
  	if (PPP_PROTOCOL(pkt->data) == proto) {
@@ -69,7 +80,6 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
 +                if (checksum == 0xFFFF) {
 +                    checksum = 0;
 +                }
-+
 + 
 +                if (pkt->data[13] == 17) {
 +                    pkt_checksum =  *((unsigned short *) (pkt->data+10+iphdr));
@@ -141,7 +151,7 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
  	} else {
 --- a/pppd/ipcp.c
 +++ b/pppd/ipcp.c
-@@ -1903,7 +1903,7 @@
+@@ -1850,7 +1850,7 @@
  		    proxy_arp_set[f->unit] = 1;
  
  	}
@@ -152,7 +162,7 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
      } else {
 --- a/pppd/ipv6cp.c
 +++ b/pppd/ipv6cp.c
-@@ -1252,7 +1252,7 @@
+@@ -1253,7 +1253,7 @@
  		if (sif6defaultroute(f->unit, go->ourid, ho->hisid))
  		    default_route_set[f->unit] = 1;
  	}
@@ -163,12 +173,12 @@ Forwarded: https://github.com/paulusmack/ppp/issues/187
      } else {
 --- a/pppd/pppd.h
 +++ b/pppd/pppd.h
-@@ -599,7 +599,7 @@
- void demand_block __P((void));	/* set all NPs to queue up packets */
- void demand_unblock __P((void)); /* set all NPs to pass packets */
- void demand_discard __P((void)); /* set all NPs to discard packets */
--void demand_rexmit __P((int));	/* retransmit saved frames for an NP */
-+void demand_rexmit __P((int, u_int32_t)); /* retransmit saved frames for an NP*/
- int  loop_chars __P((unsigned char *, int)); /* process chars from loopback */
- int  loop_frame __P((unsigned char *, int)); /* should we bring link up? */
+@@ -598,7 +598,7 @@
+ void demand_block(void);	/* set all NPs to queue up packets */
+ void demand_unblock(void); /* set all NPs to pass packets */
+ void demand_discard(void); /* set all NPs to discard packets */
+-void demand_rexmit(int);	/* retransmit saved frames for an NP */
++void demand_rexmit(int, u_int32_t);	/* retransmit saved frames for an NP */
+ int  loop_chars(unsigned char *, int); /* process chars from loopback */
+ int  loop_frame(unsigned char *, int); /* should we bring link up? */
  

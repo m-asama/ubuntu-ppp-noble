@@ -12,7 +12,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 
 --- a/pppd/Makefile.linux
 +++ b/pppd/Makefile.linux
-@@ -11,16 +11,16 @@
+@@ -15,16 +15,16 @@
  
  TARGETS = pppd
  
@@ -33,16 +33,16 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  	   ecp.o auth.o options.o demand.o utils.o sys-linux.o ipxcp.o tty.o \
  	   eap.o chap-md5.o session.o
  
-@@ -33,7 +33,7 @@
- # CC = gcc
- #
- COPTS = -O2 -pipe -Wall -g
--LIBS =
-+LIBS = -lcrypto
+@@ -34,7 +34,7 @@
+ include .depend
+ endif
+ 
+-LIBS = -lrt
++LIBS = -lrt -lcrypto
  
  # Uncomment the next line to include support for Microsoft's
  # MS-CHAP authentication protocol.  Also, edit plugins/radius/Makefile.linux.
-@@ -95,8 +95,8 @@
+@@ -98,8 +98,8 @@
  ifdef CHAPMS
  CFLAGS   += -DCHAPMS=1
  NEEDDES=y
@@ -53,12 +53,11 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  ifdef MSLANMAN
  CFLAGS   += -DMSLANMAN=1
  endif
-@@ -108,25 +108,18 @@
- # EAP SRP-SHA1
+@@ -113,26 +113,17 @@
  ifdef USE_SRP
  CFLAGS	+= -DUSE_SRP -DOPENSSL -I/usr/local/ssl/include
--LIBS	+= -lsrp -L/usr/local/ssl/lib -lcrypto
-+LIBS	+= -lsrp -L/usr/local/ssl/lib
+ LIBS	+= -lsrp -L/usr/local/ssl/lib
+-NEEDCRYPTOLIB = y
  TARGETS	+= srp-entry
  EXTRAINSTALL = $(INSTALL) -c -m 555 srp-entry $(BINDIR)/srp-entry
  MANPAGES += srp-entry.8
@@ -75,23 +74,46 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  
  # EAP-TLS
  ifdef USE_EAPTLS
- CFLAGS += -DUSE_EAPTLS=1 -I/usr/kerberos/include
--LIBS += -lssl -lcrypto
-+LIBS += -lssl
+ CFLAGS += -DUSE_EAPTLS=1
+ LIBS += -lssl
+-NEEDCRYPTOLIB = y
  PPPDSRC += eap-tls.c
  HEADERS += eap-tls.h
  PPPDOBJS += eap-tls.o
+@@ -160,7 +151,6 @@
+ ifdef NEEDDES
+ ifndef USE_CRYPT
+ CFLAGS   += -I$(shell $(CC) --print-sysroot)/usr/include/openssl
+-NEEDCRYPTOLIB = y
+ else
+ CFLAGS   += -DUSE_CRYPT=1
+ endif
+@@ -168,10 +158,6 @@
+ HEADERS += pppcrypt.h
+ endif
+ 
+-ifdef NEEDCRYPTOLIB
+-LIBS     += -lcrypto
+-endif
+-
+ # For "Pluggable Authentication Modules", see ftp.redhat.com:/pub/pam/.
+ ifdef USE_PAM
+ CFLAGS   += -DUSE_PAM
 --- a/pppd/chap-md5.c
 +++ b/pppd/chap-md5.c
-@@ -39,7 +39,7 @@
- #ifdef USE_EAPTLS
- #include "eap-tls.h"
- #else
--#include "md5.h"
+@@ -32,11 +32,11 @@
+ 
+ #include <stdlib.h>
+ #include <string.h>
 +#include <openssl/md5.h>
- #endif /* USE_EAPTLS */
+ #include "pppd.h"
+ #include "chap-new.h"
+ #include "chap-md5.h"
+ #include "magic.h"
+-#include "md5.h"
  
  #define MD5_HASH_SIZE		16
+ #define MD5_MIN_CHALLENGE	16
 --- a/pppd/chap_ms.c
 +++ b/pppd/chap_ms.c
 @@ -89,8 +89,8 @@
@@ -105,7 +127,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  #include "pppcrypt.h"
  #include "magic.h"
  
-@@ -534,8 +534,8 @@
+@@ -536,8 +536,8 @@
  	      char *username, u_char Challenge[8])
      
  {
@@ -116,7 +138,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
      char	*user;
  
      /* remove domain from "domain\username" */
-@@ -573,23 +573,11 @@
+@@ -575,23 +575,11 @@
  static void
  NTPasswordHash(u_char *secret, int secret_len, u_char hash[MD4_SIGNATURE_SIZE])
  {
@@ -143,7 +165,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  
  }
  
-@@ -670,8 +658,8 @@
+@@ -672,8 +660,8 @@
  	  0x6E };
  
      int		i;
@@ -154,7 +176,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
      u_char	Challenge[8];
  
      SHA1_Init(&sha1Context);
-@@ -724,8 +712,8 @@
+@@ -726,8 +714,8 @@
  void
  mppe_set_keys(u_char *rchallenge, u_char PasswordHashHash[MD4_SIGNATURE_SIZE])
  {
@@ -165,7 +187,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  
      SHA1_Init(&sha1Context);
      SHA1_Update(&sha1Context, PasswordHashHash, MD4_SIGNATURE_SIZE);
-@@ -768,9 +756,9 @@
+@@ -770,9 +758,9 @@
  mppe_set_keys2(u_char PasswordHashHash[MD4_SIGNATURE_SIZE],
  	       u_char NTResponse[24], int IsServer)
  {
@@ -180,18 +202,21 @@ of our use of the EAP-TLS patch which requires OpenSSL.
  	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 --- a/pppd/eap.c
 +++ b/pppd/eap.c
-@@ -71,7 +71,7 @@
- #ifdef USE_EAPTLS
- #include "eap-tls.h"
- #else
--#include "md5.h"
-+#include <openssl/md5.h>
- #endif /* USE_EAPTLS */
+@@ -59,9 +59,10 @@
+ #include <assert.h>
+ #include <errno.h>
  
- #ifdef USE_SRP
++#include <openssl/md5.h>
++
+ #include "pppd.h"
+ #include "pathnames.h"
+-#include "md5.h"
+ #include "eap.h"
+ 
+ #ifdef CHAPMS
 --- a/pppd/md4.c
 +++ /dev/null
-@@ -1,299 +0,0 @@
+@@ -1,290 +0,0 @@
 -/*
 -** ********************************************************************
 -** md4.c -- Implementation of MD4 Message Digest Algorithm           **
@@ -281,8 +306,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** This is a user-callable routine.
 -*/
 -void
--MD4Print(MDp)
--MD4_CTX *MDp;
+-MD4Print(MD4_CTX *MDp)
 -{
 -  int i,j;
 -  for (i=0;i<4;i++)
@@ -295,8 +319,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** This is a user-callable routine.
 -*/
 -void
--MD4Init(MDp)
--MD4_CTX *MDp;
+-MD4Init(MD4_CTX *MDp)
 -{
 -  int i;
 -  MDp->buffer[0] = I0;
@@ -314,9 +337,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** This routine is not user-callable.
 -*/
 -static void
--MDblock(MDp,Xb)
--MD4_CTX *MDp;
--unsigned char *Xb;
+-MDblock(MD4_CTX *MDp, unsigned char *Xb)
 -{
 -  register unsigned int tmp, A, B, C, D;
 -  unsigned int X[16];
@@ -400,10 +421,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** if desired.
 -*/
 -void
--MD4Update(MDp,X,count)
--MD4_CTX *MDp;
--unsigned char *X;
--unsigned int count;
+-MD4Update(MD4_CTX *MDp, unsigned char *X, unsigned int count)
 -{
 -  unsigned int i, tmp, bit, byte, mask;
 -  unsigned char XX[64];
@@ -471,9 +489,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** Finish up MD4 computation and return message digest.
 -*/
 -void
--MD4Final(buf, MD)
--unsigned char *buf;
--MD4_CTX *MD;
+-MD4Final(unsigned char *buf, MD4_CTX *MD)
 -{
 -  int i, j;
 -  unsigned int w;
@@ -493,7 +509,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -****************************(cut)***********************************/
 --- a/pppd/md4.h
 +++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,55 +0,0 @@
 -
 -/*
 -** ********************************************************************
@@ -503,15 +519,6 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** (C) 1990 RSA Data Security, Inc.                                  **
 -** ********************************************************************
 -*/
--
--#ifndef __P
--# if defined(__STDC__) || defined(__GNUC__)
--#  define __P(x) x
--# else
--#  define __P(x) ()
--# endif
--#endif
--
 -
 -/* MDstruct is the data structure for a message digest computation.
 -*/
@@ -525,7 +532,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** Initialize the MD4_CTX prepatory to doing a message digest
 -** computation.
 -*/
--extern void MD4Init __P((MD4_CTX *MD));
+-extern void MD4Init(MD4_CTX *MD);
 -
 -/* MD4Update(MD,X,count)
 -** Input: X -- a pointer to an array of unsigned characters.
@@ -539,7 +546,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** every MD computation should end with one call to MD4Update with a
 -** count less than 512.  Zero is OK for a count.
 -*/
--extern void MD4Update __P((MD4_CTX *MD, unsigned char *X, unsigned int count));
+-extern void MD4Update(MD4_CTX *MD, unsigned char *X, unsigned int count);
 -
 -/* MD4Print(MD)
 -** Prints message digest buffer MD as 32 hexadecimal digits.
@@ -547,20 +554,20 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -** of buffer[3].
 -** Each byte is printed with high-order hexadecimal digit first.
 -*/
--extern void MD4Print __P((MD4_CTX *));
+-extern void MD4Print(MD4_CTX *);
 -
 -/* MD4Final(buf, MD)
 -** Returns message digest from MD and terminates the message
 -** digest computation.
 -*/
--extern void MD4Final __P((unsigned char *, MD4_CTX *));
+-extern void MD4Final(unsigned char *, MD4_CTX *);
 -
 -/*
 -** End of md4.h
 -****************************(cut)***********************************/
 --- a/pppd/md5.c
 +++ /dev/null
-@@ -1,311 +0,0 @@
+@@ -1,299 +0,0 @@
 -
 -
 -/*
@@ -595,8 +602,6 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 - ** documentation and/or software.                                    **
 - ***********************************************************************
 - */
--
--#ifndef USE_EAPTLS
 -
 -#include <string.h>
 -#include "md5.h"
@@ -667,8 +672,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -/* The routine MD5_Init initializes the message-digest context
 -   mdContext. All fields are set to zero.
 - */
--void MD5_Init (mdContext)
--MD5_CTX *mdContext;
+-void MD5_Init (MD5_CTX *mdContext)
 -{
 -  mdContext->i[0] = mdContext->i[1] = (UINT4)0;
 -
@@ -684,10 +688,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -   account for the presence of each of the characters inBuf[0..inLen-1]
 -   in the message whose digest is being computed.
 - */
--void MD5_Update (mdContext, inBuf, inLen)
--MD5_CTX *mdContext;
--unsigned char *inBuf;
--unsigned int inLen;
+-void MD5_Update (MD5_CTX *mdContext, unsigned char *inBuf, unsigned int inLen)
 -{
 -  UINT4 in[16];
 -  int mdi;
@@ -722,9 +723,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -/* The routine MD5Final terminates the message-digest computation and
 -   ends with the desired message digest in mdContext->digest[0...15].
 - */
--void MD5_Final (hash, mdContext)
--unsigned char hash[];
--MD5_CTX *mdContext;
+-void MD5_Final (unsigned char hash[], MD5_CTX *mdContext)
 -{
 -  UINT4 in[16];
 -  int mdi;
@@ -765,9 +764,7 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -
 -/* Basic MD5 step. Transforms buf based on in.
 - */
--static void Transform (buf, in)
--UINT4 *buf;
--UINT4 *in;
+-static void Transform (UINT4 *buf, UINT4 *in)
 -{
 -  UINT4 a = buf[0], b = buf[1], c = buf[2], d = buf[3];
 -
@@ -870,11 +867,9 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 - ** End of md5.c                                                      **
 - ******************************** (cut) ********************************
 - */
--#endif /* USE_EAPTLS */
--
 --- a/pppd/md5.h
 +++ /dev/null
-@@ -1,68 +0,0 @@
+@@ -1,65 +0,0 @@
 -/*
 - ***********************************************************************
 - ** md5.h -- header file for implementation of MD5                    **
@@ -913,7 +908,6 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 - ** documentation and/or software.                                    **
 - ***********************************************************************
 - */
--#ifndef USE_EAPTLS
 -
 -#ifndef __MD5_INCLUDE__
 -
@@ -941,8 +935,6 @@ of our use of the EAP-TLS patch which requires OpenSSL.
 -
 -#define __MD5_INCLUDE__
 -#endif /* __MD5_INCLUDE__ */
--
--#endif /* USE_EAPTLS */
 --- a/pppd/plugins/radius/md5.c
 +++ b/pppd/plugins/radius/md5.c
 @@ -1,7 +1,7 @@

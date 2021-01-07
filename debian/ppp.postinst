@@ -38,7 +38,6 @@ for file in $LOG_FILES; do
 done
 
 # Clean up after ppp-dns service removal
-set -x
 if dpkg --compare-versions "$2" le-nl "2.4.8-1+2~"; then
   rm -f /lib/systemd/system/pppd-dns.service.dpkg-bak
   deb-systemd-helper purge pppd-dns.service >/dev/null

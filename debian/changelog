@@ -1,3 +1,32 @@
+ppp (2.4.9-1+1) unstable; urgency=medium
+
+  [ Samuel Thibault ]
+  * Use merge request URLs.
+  * Add comments from upstream for Nacked patches.
+
+  [ Chris Boot ]
+  * New upstream release.
+    - Adds defaultroute6 option. (Closes: #477245)
+    - Adds defaultroute-metric option. (Closes: #578726)
+    - Accepts Windows Server 2019 malformed messages. (Closes: #968040)
+    - Fixes pppoe-discovery -U. (Closes: #961462)
+  * Remove patches merged upstream (lots!) and refresh the rest.
+  * d/ppp.symbols: update for the new version.
+  * d/rules: adjust for renamed pppoe plugin.
+  * d/ppp.lintian-overrides: update paths to plugins.
+  * d/ppp.postinst: remove left-in debugging aid (set -x). (Closes: #978732)
+  * Update d/watch to point at ftp.samba.org and add the signing key.
+  * Freshen up the ip{,v6}-{up,down} scripts. (Closes: #710946)
+
+  [ Michael Biebl ]
+  * Stop using deprecated systemd-resolve tool. (Closes: #979255)
+
+  [ наб ]
+  * Add /etc/ppp/ip-pre-up and corresponding /etc/ppp/ip-pre-up.d.
+   (Closes: #978396)
+
+ -- Chris Boot <bootc@debian.org>  Thu, 07 Jan 2021 00:10:29 +0000
+
 ppp (2.4.8-1+2) unstable; urgency=medium
 
   * Clean up correctly after pppd-dns init script and systemd unit removal.
