@@ -1,11 +1,11 @@
 pppd.so.2.4.9 ppp #MINVER#
 * Build-Depends-Package: ppp-dev
 # Ignore all symbols that start with an underscore in the Base module
- (regex|optional)"^_.*@Base$" 2.4.7-1+2~
+ (regex|optional)"^_.*@Base$" 2.4.9-1+1~
 # Ignore $global$ which seems to appear on hppa only
- (optional)$global$@Base 2.4.7-1+2~
+ (optional)$global$@Base 2.4.9-1+1~
 # Ignore everything that claims it's part of glibc
- (regex|optional)"@GLIBC_" 2.4.7-1+2~
+ (regex|optional)"@GLIBC_" 2.4.9-1+1~
 # All others should be pppd symbols
  ChallengeHash@Base 2.4.7-1+2~
  ChapMS2@Base 2.4.7-1+2~
@@ -302,11 +302,17 @@ pppd.so.2.4.9 ppp #MINVER#
  mp_check_options@Base 2.4.7-1+2~
  mp_exit_bundle@Base 2.4.7-1+2~
  mp_join_bundle@Base 2.4.7-1+2~
+ mppe_clear_keys@Base 2.4.9-1+1~
+ mppe_get_recv_key@Base 2.4.9-1+1~
+ mppe_get_send_key@Base 2.4.9-1+1~
+ mppe_keys_isset@Base 2.4.9-1+1~
  mppe_keys_set@Base 2.4.7-1+2~
  mppe_recv_key@Base 2.4.7-1+2~
  mppe_send_key@Base 2.4.7-1+2~
- mppe_set_keys2@Base 2.4.7-1+2~
  mppe_set_keys@Base 2.4.7-1+2~
+ mppe_set_chapv1@Base 2.4.9-1+1~
+ mppe_set_chapv2@Base 2.4.9-1+1~
+ mppe_set_enc_types@Base 2.4.9-1+1~
  multilink@Base 2.4.7-1+2~
  multilink_join_hook@Base 2.4.7-1+2~
  multilink_master@Base 2.4.7-1+2~
@@ -419,7 +425,6 @@ pppd.so.2.4.9 ppp #MINVER#
  session_start@Base 2.4.7-1+2~
  set_filters@Base 2.4.7-1+2~
  set_ifunit@Base 2.4.7-1+2~
- set_mppe_enc_types@Base 2.4.7-1+2~
  set_up_tty@Base 2.4.7-1+2~
  setdtr@Base 2.4.7-1+2~
  setipaddr@Base 2.4.7-1+2~
