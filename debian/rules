@@ -60,7 +60,7 @@ override_dh_auto_clean:
 	[ ! -f Makefile ] || $(MAKE) dist-clean
 
 override_dh_auto_configure:
-	./configure --prefix=/usr
+	./configure --prefix=/usr --cc=gcc --cross_compile="$(DEB_HOST_GNU_TYPE)-"
 	if [ ! -d pppd-udeb/ ]; then \
 		mkdir pppd-udeb/ && \
 		cp -ldpR pppd/* pppd-udeb/; \

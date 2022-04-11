@@ -1,3 +1,19 @@
+ppp (2.4.9-1+1.1) unstable; urgency=high
+
+  * Non-maintainer upload
+
+  [ Paul Wise ]
+  * Compile for host architecture (Closes: #990021)
+
+  [ Till Kamppeter ]
+  * Let 0000usepeerdns exit when NetworkManager is in use (LP: #1778946)
+
+  [ Eivind Næss ]
+  * d/p/eap-mschap-v2-namelen.patch: fix the length of the username when
+    responding to an EAP MSCHAPv2 challenge (LP: #1958196)
+
+ -- Bastian Germann <bage@debian.org>  Mon, 11 Apr 2022 11:11:33 +0200
+
 ppp (2.4.9-1+1) unstable; urgency=medium
 
   [ Samuel Thibault ]
