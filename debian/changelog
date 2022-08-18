@@ -1,3 +1,10 @@
+ppp (2.4.9-1+1.1ubuntu1) kinetic; urgency=medium
+
+  * Merge with Debian unstable. Remaining changes:
+Export 32-byte MPPE keys
+
+ -- Robie Basak <robie.basak@ubuntu.com>  Thu, 18 Aug 2022 14:07:10 +0100
+
 ppp (2.4.9-1+1.1) unstable; urgency=high
 
   * Non-maintainer upload
