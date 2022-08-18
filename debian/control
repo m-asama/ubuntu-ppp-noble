@@ -2,7 +2,8 @@ Source: ppp
 Section: admin
 Priority: optional
 Homepage: https://ppp.samba.org/
-Maintainer: Chris Boot <bootc@debian.org>
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+XSBC-Original-Maintainer: Chris Boot <bootc@debian.org>
 Uploaders: Marco d'Itri <md@linux.it>
 Build-Depends:
  debhelper (>= 13~),
