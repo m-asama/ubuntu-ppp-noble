@@ -1,10 +1,11 @@
 ppp (2.4.9-1+1.1ubuntu1) kinetic; urgency=medium
 
   * Merge with Debian unstable. Remaining changes:
-    - d/p/expose-mppe-keys-via-api.patch: allow plugins to access MPPE keys to
-      enable external SSTP support.
-  * Drop changes (adopted in Debian):
-    - Let 0000usepeerdns exit when NetworkManager is in use.
+    - d/p/expose-mppe-keys-via-api.patch, d/ppp.symbols: allow plugins to
+      access MPPE keys to enable external SSTP support.
+  * Drop changes (adopted in Debian in 2.4.9-1+1.1):
+    - debian/extra/ip-up.d/0000usepeerdns: Added NetworkManager check, which
+      lets the script exit when NetworkManager is in use
     - Fix the length of the username when responding to an EAP MSCHAPv2
       challenge.
 
