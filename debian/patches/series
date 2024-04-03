@@ -19,3 +19,4 @@ replace-vendored-hash-functions.patch
 # upstream backports
 eap-mschap-v2-namelen.patch
 expose-mppe-keys-via-api.patch
+fix-implicit-decl.diff

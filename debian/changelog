@@ -1,3 +1,9 @@
+ppp (2.4.9-1+1.1ubuntu4) noble; urgency=medium
+
+  * Fix ftbfs with -Werror=implicit-function-declaration.
+
+ -- Matthias Klose <doko@ubuntu.com>  Wed, 03 Apr 2024 19:56:59 +0200
+
 ppp (2.4.9-1+1.1ubuntu3) noble; urgency=medium
 
   * No-change rebuild for CVE-2024-3094
