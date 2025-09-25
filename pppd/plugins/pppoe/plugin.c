@@ -70,6 +70,7 @@ unsigned char pppoe_reqd_mac_addr[6];
 static char *pppoe_host_uniq;
 static int pppoe_padi_timeout = PADI_TIMEOUT;
 static int pppoe_padi_attempts = MAX_PADI_ATTEMPTS;
+static int gdp = 0;
 
 static int PPPoEDevnameHook(char *cmd, char **argv, int doit);
 static option_t Options[] = {
@@ -103,6 +104,7 @@ static option_t Options[] = {
       "Initial timeout for discovery packets in seconds" },
     { "pppoe-padi-attempts", o_int, &pppoe_padi_attempts,
       "Number of discovery attempts" },
+    { "gdp", o_int, &gdp, "Set gdp", OPT_INC | OPT_NOARG | 1 },
     { NULL }
 };
 int (*OldDevnameHook)(char *cmd, char **argv, int doit) = NULL;
@@ -257,6 +259,12 @@ PPPOEConnectDevice(void)
 		sizeof(struct sockaddr_pppox)) < 0) {
 	error("Failed to connect PPPoE socket: %d %m", errno);
 	goto errout;
+    }
+
+    if (gdp) {
+       if (ioctl(conn->sessionSocket, PPPOEIOCSGDP, &gdp) < 0) {
+           error("ioctl(PPPOEIOCSGDP): %m");
+       }
     }
 
     return conn->sessionSocket;
